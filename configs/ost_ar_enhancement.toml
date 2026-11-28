@@ -1,0 +1,37 @@
+# OST-AR color-enhancement study (paper Sec. 4.2 and App. F), shown on the beam-splitter rig with the
+# flat background. 4 scenes x 7 conditions x 4 methods = 112 stimulus videos.
+
+name = "ost-ar-enhancement"
+scenes = ["Fruits", "Drawing", "CosmosLaundromat", "SolLevante3"]
+
+# Black level of the simulated display (nits); no black offset in the video signal.
+L_min = 0.001
+
+# The rig shows the display through a mirror: frames are mirrored left-right while tone mapping.
+mirror = "in-memory"
+
+[tone_mapping]
+method = "adaptive"
+keyframe_rate = 2.0  # keyframes per second at which L_start is optimized
+L_max = [70, 110, 120, 280, 300, 440, 700]  # = (c_add - 1) L_amb of the enhancement conditions
+
+# Content mastered for BT.709 (no ambient light added; it comes from the rig's background display)
+[gamut_mapping]
+methods = ["RGB-SC"]
+
+[[gamut_mapping.conditions]]
+L_max = [70, 110, 120, 280, 300, 440, 700]
+gamuts = ["BT709"]
+
+# Enhancement for a Display P3 display. The stimuli are the enhanced content scaled by 1 / 0.8 for
+# the beam splitter; enhanced/ holds the simulated percept (content plus ambient light).
+[enhancement]
+target_gamut = "P3"
+methods = ["NoEnhancement", "RGB-CE", "Schlick-CC", "ICtCp-CE"]
+
+# (c_add, L_amb in nits), with display peak L_max = (c_add - 1) L_amb. Two combinations are excluded
+# because their peak luminance is impractical: 4:1 at 10 nits (30 nits) and 12:1 at 100 nits (1100 nits).
+conditions = [[4, 40], [4, 100], [8, 10], [8, 40], [8, 100], [12, 10], [12, 40]]
+
+# ICtCp-CE parameter p per scene (Eq. 35)
+p = { Fruits = 0.03, Drawing = 0.04, CosmosLaundromat = 0.10, SolLevante3 = 0.12 }

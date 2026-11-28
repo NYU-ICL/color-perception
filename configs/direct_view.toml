@@ -1,0 +1,39 @@
+# Direct-view study (paper Sec. 3.3 and App. D.3), shown on an EIZO CG3145 display.
+# 9 scenes x 2 GMAs x 36 conditions = 648 stimuli. The reference condition is EIZO, L_amb = 0, RGB-SC.
+
+name = "direct-view"
+scenes = ["Showgirl", "SolLevante1", "SolLevante2", "Bunny", "Forest", "Particles", "Knitting", "Werewolf", "Surface"]
+
+# Black level of the simulated display (nits). It equals the EIZO's own black, which the display
+# adds physically, so the video signal carries no black offset.
+L_min = 0.001
+
+[tone_mapping]
+method = "fixed"
+L_max = [200, 900]
+
+[gamut_mapping]
+methods = ["RGB-SC", "ICtCp-CHL"]
+
+# Each block is every combination of its L_max, gamuts, and L_amb (eye-reaching ambient luminance,
+# added to the video as D65 grey). The 200-nit setting excludes L_amb = 100. BT.2020 is simulated
+# only where the ambient-blended BT.2020 gamut fits within the EIZO gamut (L_amb = 64-100).
+[[gamut_mapping.conditions]]
+L_max = [200]
+gamuts = ["EIZO", "P3", "BT709"]
+L_amb = [0, 1, 4, 16, 64]
+
+[[gamut_mapping.conditions]]
+L_max = [200]
+gamuts = ["BT2020"]
+L_amb = [64]
+
+[[gamut_mapping.conditions]]
+L_max = [900]
+gamuts = ["EIZO", "P3", "BT709"]
+L_amb = [0, 1, 4, 16, 64, 100]
+
+[[gamut_mapping.conditions]]
+L_max = [900]
+gamuts = ["BT2020"]
+L_amb = [64, 100]

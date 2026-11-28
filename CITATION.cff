@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite our paper."
+title: "Perceptual Color Experience on Conventional and AR Displays across Color Gamut and Ambient Luminance"
+authors:
+  - family-names: Zhang
+    given-names: Yunxiang
+  - family-names: Asano
+    given-names: Yuta
+  - family-names: Wan
+    given-names: Thomas
+  - family-names: Sun
+    given-names: Qi
+  - family-names: Chapiro
+    given-names: Alexandre
+license: CC-BY-NC-4.0
+url: "https://yunxiangzhang.github.io/projects/color-perception/index.html"
+repository-code: "https://github.com/NYU-ICL/color-perception"
+preferred-citation:
+  type: conference-paper
+  title: "Perceptual Color Experience on Conventional and AR Displays across Color Gamut and Ambient Luminance"
+  authors:
+    - family-names: Zhang
+      given-names: Yunxiang
+    - family-names: Asano
+      given-names: Yuta
+    - family-names: Wan
+      given-names: Thomas
+    - family-names: Sun
+      given-names: Qi
+    - family-names: Chapiro
+      given-names: Alexandre
+  collection-title: "Proceedings of the SIGGRAPH Asia 2026 Conference Papers"
+  doi: "10.1145/3829340.3842215"
+  start: 1
+  end: 12
+  year: 2026

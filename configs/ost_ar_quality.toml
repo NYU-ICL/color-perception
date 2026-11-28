@@ -1,0 +1,33 @@
+# OST-AR color-quality study (paper Sec. 4.1), shown on the beam-splitter rig.
+# 4 scenes x 2 peak luminances x 2 gamuts = 16 stimulus videos, each viewed under 4 ambient
+# luminance levels and 2 backgrounds.
+
+name = "ost-ar-quality"
+scenes = ["Showgirl", "Surface", "Forest", "SolLevante1"]
+
+# Black level of the simulated display (nits); no black offset in the video signal.
+L_min = 0.001
+
+# The rig shows the display through a mirror: the sources are mirrored left-right (written to
+# mirrored/) before tone mapping.
+mirror = "encoded"
+
+# Stimuli are the gamut-mapped videos scaled by 1 / 0.8 to compensate for the beam splitter.
+rig_scaling = true
+
+[tone_mapping]
+method = "fixed"
+L_max = [200, 800]
+
+[gamut_mapping]
+methods = ["RGB-SC"]
+
+# No ambient light is added to the videos: it comes from the rig's background display.
+[[gamut_mapping.conditions]]
+L_max = [200, 800]
+gamuts = ["BT709", "P3"]
+
+# Physical viewing conditions, for reference only (not used to generate the videos).
+[viewing]
+L_amb = [0.01, 5, 25, 100]
+backgrounds = ["flat", "leaves"]

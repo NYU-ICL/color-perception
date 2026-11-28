@@ -1,0 +1,16 @@
+{
+    "eizo_cg3145": {
+        "name": "29.7-inch FHD HDR monitor, peak luminance 1000 cd/m^2, viewed in a dark room (0 lux), seen from 3 x display height",
+        "colorspace": "BT.2020-PQ",
+        "resolution": [
+            1920,
+            1080
+        ],
+        "viewing_distance_meters": 1.143,
+        "diagonal_size_inches": 29.7,
+        "max_luminance": 1000,
+        "contrast": 1000000,
+        "E_ambient": 0,
+        "source": "none"
+    }
+}

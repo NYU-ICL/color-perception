@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "colorperception"
+version = "0.1.0"
+description = "Code for 'Perceptual Color Experience on Conventional and AR Displays across Color Gamut and Ambient Luminance' (SIGGRAPH Asia 2026)."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Yunxiang Zhang" },
+    { name = "Yuta Asano" },
+    { name = "Thomas Wan" },
+    { name = "Qi Sun" },
+    { name = "Alexandre Chapiro" },
+]
+license = "CC-BY-NC-4.0"
+license-files = ["LICENSE"]
+# System requirement: ffmpeg (with libx265 and the zscale filter / libzimg) on PATH.
+dependencies = [
+    "numpy",
+    "scipy",
+    "colour-science",
+    "OpenImageIO",
+    "tqdm",
+    "pandas",
+    "pingouin",
+]
+
+[project.optional-dependencies]
+# ColorVideoVDP baseline (scripts/analysis/run_cvvdp.py); installs PyTorch
+cvvdp = ["cvvdp"]
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Homepage = "https://yunxiangzhang.github.io/projects/color-perception/index.html"
+Paper = "https://doi.org/10.1145/3829340.3842215"
+Repository = "https://github.com/NYU-ICL/color-perception"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+# pycodestyle errors/warnings, Pyflakes, isort, pyupgrade, flake8-bugbear, NumPy-specific rules.
+# pep8-naming (N) is intentionally not enabled: variable names follow the paper's math notation
+# (e.g., L_max, L_amb, C_max), which pep8-naming would flag.
+select = ["E", "F", "W", "I", "UP", "B", "NPY"]
+# E741 (ambiguous variable name) is disabled because `I` denotes ICtCp intensity throughout.
+ignore = ["E741"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["colorperception"]
